@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Show / Hide Password (Versi Bagus)</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #2d3436;
+    }
+
+    .password-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 40px 12px 12px;
+      font-size: 16px;
+      border: 2px solid #dfe6e9;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #0984e3;
+      box-shadow: 0 0 4px #74b9ff;
+    }
+
+    .toggle-icon {
+      position: absolute;
+      right: 12px;
+      font-size: 20px;
+      cursor: pointer;
+      user-select: none;
+      color: #636e72;
+      transition: color 0.2s;
+    }
+
+    .toggle-icon:hover {
+      color: #0984e3;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #636e72;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Password Input</h2>
+    <div class="password-field">
+      <input id="password" type="text" placeholder="Masukkan password kamu" />
+      <span id="toggle" class="toggle-icon">👁‍🗨</span>
+    </div>
+    <div class="hint">Klik ikon untuk show/hide password</div>
+  </div>
+
+  <script>
+    const input = document.getElementById('password');
+    const toggle = document.getElementById('toggle');
+
+    // Simpan password asli di data attribute
+    input.dataset.real = '';
+    input.dataset.hidden = 'false'; // default: tampil asli
+
+    // Saat user mengetik, simpan nilai aslinya
+    input.addEventListener('input', () => {
+      if (input.dataset.hidden === 'false') {
+        input.dataset.real = input.value;
+      } else {
+        // kalau dalam mode hidden, jangan ubah
+        input.value = '*'.repeat(input.dataset.real.length);
+      }
+    });
+
+    // Fungsi ubah mode
+    function setHiddenMode(hidden) {
+      if (hidden) {
+        input.dataset.real = input.value;
+        input.value = '*'.repeat(input.dataset.real.length || 7);
+        input.readOnly = true;
+        input.dataset.hidden = 'true';
+        toggle.textContent = '👁'; // ikon mata tertutup
+      } else {
+        input.value = input.dataset.real;
+        input.readOnly = false;
+        input.dataset.hidden = 'false';
+        toggle.textContent = '👁‍🗨'; // ikon mata terbuka
+      }
+    }
+
+    // Toggle ketika diklik
+    toggle.addEventListener('click', () => {
+      const hidden = input.dataset.hidden === 'true';
+      setHiddenMode(!hidden);
+    });
+
+    // Mulai dalam mode show
+    setHiddenMode(false);
+  </script>
+
+</body>
+</html>
